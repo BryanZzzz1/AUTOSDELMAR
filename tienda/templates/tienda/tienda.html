@@ -1,0 +1,85 @@
+{% extends "ProyectoWebApp/base.html" %}
+
+{% load static %}
+
+{% block contenido %}
+<style>
+    .background-blur {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        filter: blur(10px);
+        -webkit-filter: blur(10px); 
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+</style>
+
+<div class="background-blur">
+    <video autoplay muted loop id="bgVideo">
+        <source src="{% static 'ProyectoWebApp/video/video1.mp4' %}" type="video/mp4">
+    </video>
+</div>
+
+
+
+<h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+<h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+<h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+
+
+<div class="container">
+
+    <div style="float:right; margin-top: 10px;">
+        
+        {% if request.user.is_authenticated %}
+            {% include "carro/widget.html" %}
+        {% else %}
+            {% if messages %}
+                {% for mensaje in messages %}
+                    <br><br>
+                    <center>
+                        <span class="alert alert-primary" role="alert"> 
+                            {{mensaje}}. <a href="{% url 'logeo' %}">Login</a>
+                        </span>
+                    </center>
+                {% endfor %}
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+
+    
+    <div class="row" style="margin-top: 20px;">
+        {% for producto in productos %}
+            <div class="col-md-4">
+                <div class="card" style="width: 100%; margin: 10px 10px;">
+                    <img src="{{producto.imagen.url}}" class="card-img-top" style="height: 200px;">
+                    <div class="card-body" style="color: #000;">
+                        <h6 class="card-title text-center"><strong style="color: #000;">{{producto.nombre}}</strong></h6> 
+                        <p class="card-text text-right" style="color: #000;">{{producto.precio}}&nbsp;Pesos</p>
+                    </div> 
+                    <div class="card-footer text-center">
+                        {% if request.user.is_authenticated %}
+                            <a href="{% url 'carro:agregar' producto.id %}" class="btn btn-success" style="background-color: black; border-color: #000;">Agregar al carrito</a>
+                        {% else %}
+                            <a href="#" class="btn btn-success" style="background-color: #000000; border-color: #010101;">Registrate para agregar</a>
+                        {% endif %}
+                    </div>
+                </div> 
+            </div>
+        {% endfor %}
+    </div> 
+</div> 
+<h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+<h1 class="transparente" style="visibility: hidden;">texto invisible</h1>
+
+{% endblock %}
+
+
+
